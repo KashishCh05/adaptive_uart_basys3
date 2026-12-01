@@ -2,7 +2,6 @@
 
 A divider-free adaptive UART transceiver in Verilog HDL for the Digilent Basys 3 (AMD/Xilinx Artix-7 XC7A35T, 100 MHz). The receiver learns the baud rate from a single training character (`0x55`, ASCII `U`), so no hardcoded clock divider, DSP block or hardware divider is needed.
 
-> Paper: *Design and Implementation of an Adaptive UART with Automatic Baud-Rate Detection on Basys 3 FPGA* — Divya Pragada, Tejasvi Jadhav, Amruta Gurav, Kashish Chourasiya, Anuradha Joshi (Vidyalankar Institute of Technology, Mumbai).
 
 ## How it works
 
@@ -92,12 +91,3 @@ A divider-free adaptive UART transceiver in Verilog HDL for the Digilent Basys 3
 - Continuous drift compensation with a fractional rate accumulator
 - Dual-clock BRAM FIFOs for high-throughput bursts
 - ASIC synthesis with a standard-cell library (e.g. 180 nm CMOS)
-
-## Authors
-
-Divya Pragada, Tejasvi Jadhav, Amruta Gurav, Kashish Chourasiya — Department of Electronics and Telecommunication, Vidyalankar Institute of Technology, Mumbai.
-Guide: Anuradha Joshi.
-
-## License
-
-Add a license of your choice (MIT is common for academic HDL projects).
