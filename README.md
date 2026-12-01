@@ -89,9 +89,4 @@ https://digilent.com/reference/programmable-logic/basys-3/reference-manual?srslt
 - If the first byte after reset is not `0x55`, the design locks onto a wrong divisor without warning.
 - Above 230400 baud the integer divisor gets coarse (e.g. 460800 baud: ideal 13.56, used 14) and would need a fractional divider.
 
-## Future work
 
-- Detect data width (7/8-bit) and parity automatically
-- Continuous drift compensation with a fractional rate accumulator
-- Dual-clock BRAM FIFOs for high-throughput bursts
-- ASIC synthesis with a standard-cell library (e.g. 180 nm CMOS)
