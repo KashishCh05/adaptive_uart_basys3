@@ -1,11 +1,18 @@
 # Adaptive UART with Automatic Baud-Rate Detection (Basys 3 FPGA)
 
-A divider-free adaptive UART transceiver in Verilog HDL for the Digilent Basys 3 (AMD/Xilinx Artix-7 XC7A35T, 100 MHz). The receiver learns the baud rate from a single training character (`0x55`, ASCII `U`), so no hardcoded clock divider, DSP block or hardware divider is needed.
+<img width="1599" height="899" alt="WhatsApp Image 2026-11-27 at 11 23 51 AM" src="https://github.com/user-attachments/assets/f121072d-fa8f-4de0-8e7b-cc890185fa09" />
+
+This project focuses on the design and hardware implementation of an Adaptive UART (Universal Asynchronous Receiver-Transmitter) communication system using Verilog HDL on the Basys 3 FPGA development board. The system incorporates automatic baud-rate detection, allowing the receiver to identify the baud rate of incoming serial data without requiring manual configuration.
+
+A synchronization pattern (8'h55) is used to measure incoming bit timing and determine the appropriate baud-rate setting. The detected baud-rate information is used to configure the UART communication logic for serial data transmission and reception.
 
 
 ## How it works
 
 1. `0x55` (`01010101`) makes `rx` alternate 0/1, so every falling-edge interval is exactly 2 bit periods.
+   
+<img width="983" height="323" alt="WhatsApp Image 2026-12-01 at 3 14 40 PM" src="https://github.com/user-attachments/assets/126e30e7-7272-4b3d-9c30-c4744784b280" />
+
 2. The detector counts 100 MHz clock cycles across **4 consecutive falling edges** (8 bit periods):
 
    `N_total = 8 × (f_clk / Baud)`
@@ -29,26 +36,21 @@ A divider-free adaptive UART transceiver in Verilog HDL for the Digilent Basys 3
 | `transmitter` | FSM: `idle_state` → `start_state` → `data_state` → `stop_state` |
 | `seg7_display` | Multiplexed 7-segment driver (byte in hex) |
 
-## Repository structure
 
-```
-.
-├── rtl/
-│   ├── adaptive_uart_top.v
-│   ├── auto_baud_detector.v
-│   ├── baud_rate_generator.v
-│   ├── uart_receiver.v
-│   ├── transmitter.v
-│   └── seg7_display.v
-├── sim/
-│   └── tb_adaptive_uart_top.v
-├── constraints/
-│   └── basys3.xdc
-├── docs/
-│   ├── ADAPTIVE_UART.pdf
-│   └── figures/
-└── README.md
-```
+## Flowchart and FSM:
+Top Wrapper:
+
+<img width="684" height="674" alt="image" src="https://github.com/user-attachments/assets/7dc8dca0-1b6a-45c3-81fe-67fcd8c22790" />
+
+working:
+
+<img width="493" height="1043" alt="image" src="https://github.com/user-attachments/assets/d9c914ac-d97c-4b83-bedd-282cfc986f27" />
+
+Receiver FSM:
+
+<img width="390" height="402" alt="image" src="https://github.com/user-attachments/assets/88751f7d-d581-4977-ae01-212fcb2f541d" />
+
+
 
 ## Board I/O
 
@@ -58,6 +60,8 @@ A divider-free adaptive UART transceiver in Verilog HDL for the Digilent Basys 3
 | `LD15` | Baud rate locked |
 | `LD7–LD0` | Last received byte |
 | 7-segment display | Last received byte in hexadecimal |
+
+https://digilent.com/reference/programmable-logic/basys-3/reference-manual?srsltid=AY6E960qm-m5AZoEDe5pr0mHWsthjSK__x3pHbBS26Yu8yQQxAK0R2Cg
 
 ## Getting started
 
